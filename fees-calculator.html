@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fees Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a2980 0%, #26d0ce 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .calculator-section {
+            padding: 60px 40px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .input-section, .output-section {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 30px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.9rem;
+        }
+
+        .amount-input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 2rem;
+            font-weight: 700;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .amount-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .currency-select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .currency-select:hover {
+            border-color: #6b7280;
+        }
+
+        .convert-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .convert-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .result-display {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .result-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+        }
+
+        .conversion-rate {
+            background: #e0f2fe;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            margin-top: 25px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .rate-info {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        .comparison-table {
+            margin-top: 30px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+
+        .comparison-table h3 {
+            background: #f1f5f9;
+            padding: 15px;
+            margin: 0;
+            font-size: 1.1rem;
+            color: #374151;
+        }
+
+        .comparison-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .comparison-item:last-child {
+            border-bottom: none;
+        }
+
+        .provider-name {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .provider-amount {
+            font-weight: 700;
+            color: #059669;
+        }
+
+        .fees-breakdown {
+            background: #fef3c7;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 15px;
+        }
+
+        .fees-breakdown h4 {
+            color: #92400e;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .fee-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #78350f;
+            margin-bottom: 4px;
+        }
+
+        .savings-highlight {
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #10b981;
+        }
+
+        .savings-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #059669;
+        }
+
+        .savings-text {
+            color: #065f46;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .amount-input {
+                font-size: 1.5rem;
+            }
+            
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header, .calculator-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💱 Fees Calculator</h1>
+            <p>Compare international transfer costs and save money</p>
+        </div>
+
+        <div class="calculator-section">
+            <div class="input-section">
+                <div class="form-group">
+                    <label for="amount">Amount to Send</label>
+                    <input type="number" id="amount" class="amount-input" placeholder="2,000" value="2000">
+                </div>
+                <div class="form-group">
+                    <label for="fromCurrency">From Currency</label>
+                    <select id="fromCurrency" class="currency-select">
+                        <option value="USD">🇺🇸 USD - US Dollar</option>
+                        <option value="EUR">🇪🇺 EUR - Euro</option>
+                        <option value="GBP">🇬🇧 GBP - British Pound</option>
+                        <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+                        <option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="convert-button" onclick="calculateFees()">
+                ⇄
+            </button>
+
+            <div class="output-section">
+                <div class="form-group">
+                    <label>Amount Received</label>
+                    <div class="result-display">
+                        <div class="result-amount" id="resultAmount">₹ 1,77,644</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="toCurrency">To Currency</label>
+                    <select id="toCurrency" class="currency-select">
+                        <option value="INR" selected>🇮🇳 INR - Indian Rupee</option>
+                        <option value="USD">🇺🇸 USD - US Dollar</option>
+                        <option value="EUR">🇪🇺 EUR - Euro</option>
+                        <option value="GBP">🇬🇧 GBP - British Pound</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="conversion-rate">
+            <div class="rate-info">Exchange Rate</div>
+            <div style="font-weight: 600; color: #374151;">1 USD = 89.6415 INR</div>
+            <div style="font-size: 0.8rem; color: #6b7280; margin-top: 5px;">Last updated: Just now</div>
+        </div>
+
+        <div class="comparison-table">
+            <h3>💰 Fee Comparison</h3>
+            
+            <div class="comparison-item">
+                <div>
+                    <div class="provider-name">EximPe</div>
+                    <div style="font-size: 0.8rem; color: #059669;">Lowest Fees</div>
+                </div>
+                <div>
+                    <div class="provider-amount">₹ 1,77,644</div>
+                    <div style="font-size: 0.8rem; color: #059669;">0.75% Platform Fee</div>
+                </div>
+            </div>
+
+            <div class="comparison-item">
+                <div>
+                    <div class="provider-name">Traditional Banks</div>
+                    <div style="font-size: 0.8rem; color: #dc2626;">High Markup</div>
+                </div>
+                <div>
+                    <div class="provider-amount" style="color: #dc2626;">₹ 1,74,965</div>
+                    <div style="font-size: 0.8rem; color: #dc2626;">1.5% FX Markup + Charges</div>
+                </div>
+            </div>
+
+            <div class="comparison-item">
+                <div>
+                    <div class="provider-name">Payoneer</div>
+                    <div style="font-size: 0.8rem; color: #dc2626;">Collection + FX Fees</div>
+                </div>
+                <div>
+                    <div class="provider-amount" style="color: #dc2626;">₹ 1,72,112</div>
+                    <div style="font-size: 0.8rem; color: #dc2626;">1% + 3% FX Markup</div>
+                </div>
+            </div>
+
+            <div class="comparison-item">
+                <div>
+                    <div class="provider-name">PayPal</div>
+                    <div style="font-size: 0.8rem; color: #dc2626;">Highest Fees</div>
+                </div>
+                <div>
+                    <div class="provider-amount" style="color: #dc2626;">₹ 1,64,513</div>
+                    <div style="font-size: 0.8rem; color: #dc2626;">4.4% + 4% FX Markup</div>
+                </div>
+            </div>
+
+            <div class="comparison-item">
+                <div>
+                    <div class="provider-name">Skydo</div>
+                    <div style="font-size: 0.8rem; color: #dc2626;">Fixed Fee</div>
+                </div>
+                <div>
+                    <div class="provider-amount" style="color: #dc2626;">₹ 1,46,257</div>
+                    <div style="font-size: 0.8rem; color: #dc2626;">₹19 + 18% GST</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fees-breakdown">
+            <h4>💡 Detailed Fee Breakdown</h4>
+            <div class="fee-item">
+                <span>Collection Charge:</span>
+                <span id="transferFee">$0.59</span>
+            </div>
+            <div class="fee-item">
+                <span>Exchange Rate Margin:</span>
+                <span id="exchangeMargin">0%</span>
+            </div>
+            <div class="fee-item">
+                <span>Platform Fee (0.75%):</span>
+                <span id="processingFee">₹1,344</span>
+            </div>
+            <div class="fee-item">
+                <span>GST (18%):</span>
+                <span id="gstFee">₹242</span>
+            </div>
+            <div class="fee-item" style="border-top: 1px solid #f59e0b; padding-top: 8px; margin-top: 8px; font-weight: 600;">
+                <span>Total Cost:</span>
+                <span id="totalCost">₹1,586</span>
+            </div>
+        </div>
+
+        <div class="savings-highlight">
+            <div class="savings-text">💰 You save with us:</div>
+            <div class="savings-amount" id="totalSavings">₹ 31,387 per transaction</div>
+            <div class="savings-text">Compared to traditional banking fees</div>
+        </div>
+    </div>
+
+    <script>
+        const exchangeRates = {
+            'USD': { 'INR': 89.6415, 'EUR': 0.85, 'GBP': 0.73, 'USD': 1 },
+            'EUR': { 'INR': 98.24, 'USD': 1.18, 'GBP': 0.86, 'EUR': 1 },
+            'GBP': { 'INR': 114.38, 'USD': 1.37, 'EUR': 1.16, 'GBP': 1 },
+            'CAD': { 'INR': 61.75, 'USD': 0.74, 'EUR': 0.63, 'GBP': 0.54 },
+            'AUD': { 'INR': 54.30, 'USD': 0.65, 'EUR': 0.55, 'GBP': 0.47 },
+            'INR': { 'USD': 0.0112, 'EUR': 0.010, 'GBP': 0.009, 'INR': 1 }
+        };
+
+        // EximPe fee structure
+        const feeStructure = {
+            eximpe: {
+                collectionCharge: 0.59, // USD per transaction
+                platformFeePercent: 0.75, // 0.75%
+                gstPercent: 18.0 // 18% GST on platform fee
+            },
+            banks: {
+                fxMarkupPercent: 1.5, // 1.5% markup on FX
+                transactionCharges: 1500, // Fixed INR
+                gstOnFx: true
+            },
+            payoneer: {
+                collectionFeePercent: 1, // 1%
+                fxMarkupPercent: 3 // 3%
+            },
+            paypal: {
+                collectionFeePercent: 4.4, // 4.4%
+                collectionFeeFixed: 0.30, // $0.30
+                fxMarkupPercent: 4 // 4%
+            },
+            skydo: {
+                platformFeeINR: 19 // Fixed INR per transaction
+            }
+        };
+
+        function formatCurrency(amount, currency) {
+            const symbols = {
+                'USD': '$',
+                'EUR': '€',
+                'GBP': '£',
+                'INR': '₹',
+                'CAD': 'C$',
+                'AUD': 'A$'
+            };
+            
+            if (currency === 'INR') {
+                return `${symbols[currency]} ${amount.toLocaleString('en-IN')}`;
+            }
+            return `${symbols[currency]} ${amount.toLocaleString()}`;
+        }
+
+        function calculateEximPeFees(amountUSD) {
+            const fees = feeStructure.eximpe;
+            const rate = exchangeRates.USD.INR;
+            
+            // Collection charge in USD
+            const collectionChargeUSD = fees.collectionCharge;
+            const transferredAmount = amountUSD - collectionChargeUSD;
+            
+            // Convert to INR
+            const convertedAmount = transferredAmount * rate;
+            
+            // Platform fee calculation
+            const platformFeeINR = convertedAmount * (fees.platformFeePercent / 100);
+            const gstOnPlatformFee = platformFeeINR * (fees.gstPercent / 100);
+            const totalPlatformFee = platformFeeINR + gstOnPlatformFee;
+            
+            // Final settled amount
+            const settledAmount = convertedAmount - totalPlatformFee;
+            
+            return {
+                collectionChargeUSD,
+                transferredAmount,
+                convertedAmount,
+                platformFeeINR,
+                gstOnPlatformFee,
+                totalPlatformFee,
+                settledAmount
+            };
+        }
+
+        function calculateBankFees(amountUSD) {
+            const fees = feeStructure.banks;
+            const baseRate = exchangeRates.USD.INR;
+            const markupRate = baseRate * (1 - fees.fxMarkupPercent / 100);
+            
+            const convertedAmount = amountUSD * markupRate;
+            const transactionCharges = fees.transactionCharges;
+            const gstOnTransaction = transactionCharges * 0.18; // 18% GST
+            
+            const settledAmount = convertedAmount - transactionCharges - gstOnTransaction;
+            
+            return {
+                convertedAmount,
+                transactionCharges,
+                gstOnTransaction,
+                settledAmount,
+                markupRate
+            };
+        }
+
+        function calculatePayoneerFees(amountUSD) {
+            const fees = feeStructure.payoneer;
+            const baseRate = exchangeRates.USD.INR;
+            
+            const collectionFee = amountUSD * (fees.collectionFeePercent / 100);
+            const netAmount = amountUSD - collectionFee;
+            
+            const markupRate = baseRate * (1 - fees.fxMarkupPercent / 100);
+            const settledAmount = netAmount * markupRate;
+            
+            return {
+                collectionFee,
+                netAmount,
+                settledAmount,
+                markupRate
+            };
+        }
+
+        function calculatePaypalFees(amountUSD) {
+            const fees = feeStructure.paypal;
+            const baseRate = exchangeRates.USD.INR;
+            
+            const collectionFeePercent = amountUSD * (fees.collectionFeePercent / 100);
+            const collectionFeeFixed = fees.collectionFeeFixed;
+            const totalCollectionFee = collectionFeePercent + collectionFeeFixed;
+            const netAmount = amountUSD - totalCollectionFee;
+            
+            const markupRate = baseRate * (1 - fees.fxMarkupPercent / 100);
+            const settledAmount = netAmount * markupRate;
+            
+            return {
+                collectionFeePercent,
+                collectionFeeFixed,
+                totalCollectionFee,
+                netAmount,
+                settledAmount,
+                markupRate
+            };
+        }
+
+        function calculateSkydoFees(amountUSD) {
+            const fees = feeStructure.skydo;
+            const rate = exchangeRates.USD.INR;
+            
+            const convertedAmount = amountUSD * rate;
+            const platformFee = fees.platformFeeINR;
+            const gst = platformFee * 0.18; // 18% GST
+            
+            const settledAmount = convertedAmount - platformFee - gst;
+            
+            return {
+                convertedAmount,
+                platformFee,
+                gst,
+                settledAmount
+            };
+        }
+
+        function calculateFees() {
+            const amount = parseFloat(document.getElementById('amount').value) || 2000;
+            const fromCurrency = document.getElementById('fromCurrency').value;
+            const toCurrency = document.getElementById('toCurrency').value;
+            
+            if (amount === 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+
+            // Convert amount to USD for calculations
+            let amountUSD = amount;
+            if (fromCurrency !== 'USD') {
+                const usdRate = 1 / exchangeRates[fromCurrency]['USD'];
+                amountUSD = amount * usdRate;
+            }
+            
+            // Calculate fees for each provider
+            const eximpeResults = calculateEximPeFees(amountUSD);
+            const bankResults = calculateBankFees(amountUSD);
+            const payoneerResults = calculatePayoneerFees(amountUSD);
+            const paypalResults = calculatePaypalFees(amountUSD);
+            const skydoResults = calculateSkydoFees(amountUSD);
+            
+            // Convert final amounts to target currency if needed
+            let finalEximpe = eximpeResults.settledAmount;
+            let finalBank = bankResults.settledAmount;
+            let finalPayoneer = payoneerResults.settledAmount;
+            let finalPaypal = paypalResults.settledAmount;
+            let finalSkydo = skydoResults.settledAmount;
+            
+            if (toCurrency !== 'INR') {
+                const targetRate = exchangeRates['INR'][toCurrency];
+                finalEximpe *= targetRate;
+                finalBank *= targetRate;
+                finalPayoneer *= targetRate;
+                finalPaypal *= targetRate;
+                finalSkydo *= targetRate;
+            }
+            
+            // Update display
+            document.getElementById('resultAmount').textContent = formatCurrency(finalEximpe, toCurrency);
+            
+            // Update comparison table
+            const comparisonItems = document.querySelectorAll('.comparison-item');
+            
+            // EximPe
+            comparisonItems[0].querySelector('.provider-name').textContent = 'EximPe';
+            comparisonItems[0].querySelector('.provider-amount').textContent = formatCurrency(finalEximpe, toCurrency);
+            comparisonItems[0].querySelector('.provider-amount').style.color = '#059669';
+            
+            // Banks
+            comparisonItems[1].querySelector('.provider-name').textContent = 'Traditional Banks';
+            comparisonItems[1].querySelector('.provider-amount').textContent = formatCurrency(finalBank, toCurrency);
+            comparisonItems[1].querySelector('.provider-amount').style.color = '#dc2626';
+            
+            // PayPal
+            comparisonItems[2].querySelector('.provider-name').textContent = 'PayPal';
+            comparisonItems[2].querySelector('.provider-amount').textContent = formatCurrency(finalPaypal, toCurrency);
+            comparisonItems[2].querySelector('.provider-amount').style.color = '#dc2626';
+            
+            // Update fee breakdown for EximPe
+            document.getElementById('transferFee').textContent = `$${eximpeResults.collectionChargeUSD.toFixed(2)}`;
+            document.getElementById('exchangeMargin').textContent = '0%';
+            document.getElementById('processingFee').textContent = `₹${eximpeResults.platformFeeINR.toFixed(0)}`;
+            document.getElementById('gstFee').textContent = `₹${eximpeResults.gstOnPlatformFee.toFixed(0)}`;
+            document.getElementById('totalCost').textContent = `₹${eximpeResults.totalPlatformFee.toFixed(0)}`;
+            
+            // Calculate savings
+            const bankSavings = finalEximpe - finalBank;
+            const payoneerSavings = finalEximpe - finalPayoneer;
+            const paypalSavings = finalEximpe - finalPaypal;
+            const skydoSavings = finalEximpe - finalSkydo;
+            
+            const totalSavings = Math.max(bankSavings, payoneerSavings, paypalSavings, skydoSavings);
+            
+            document.getElementById('totalSavings').textContent = formatCurrency(Math.abs(totalSavings), toCurrency) + ' per transaction';
+            
+            // Update exchange rate display
+            const rate = exchangeRates[fromCurrency][toCurrency] || 1;
+            const rateDisplay = document.querySelector('.conversion-rate div:nth-child(2)');
+            rateDisplay.textContent = `1 ${fromCurrency} = ${rate.toFixed(4)} ${toCurrency}`;
+        }
+
+        // Auto-calculate on page load and when inputs change
+        document.getElementById('amount').addEventListener('input', calculateFees);
+        document.getElementById('fromCurrency').addEventListener('change', calculateFees);
+        document.getElementById('toCurrency').addEventListener('change', calculateFees);
+
+        // Initial calculation
+        calculateFees();
+    </script>
+</body>
+</html>

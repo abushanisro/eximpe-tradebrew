@@ -1,0 +1,697 @@
+<!-- EximPe Fees Calculator Widget -->
+<div class="eximpe-calculator-widget">
+    <!-- Widget Container -->
+    <div class="eximpe-widget-container">
+        <!-- Header -->
+        <div class="eximpe-widget-header">
+            <div class="eximpe-widget-icon">
+                <span class="eximpe-icon">💱</span>
+            </div>
+            <div class="eximpe-widget-title">
+                <h3 class="eximpe-title">EximPe Fees Calculator</h3>
+                <p class="eximpe-subtitle">Compare costs and see your savings</p>
+            </div>
+        </div>
+
+        <!-- Client pays section -->
+        <div class="eximpe-input-section">
+            <div class="eximpe-section-label">Client pays</div>
+            <div class="eximpe-amount-container">
+                <input type="number" class="eximpe-amount-input" id="eximpeClientAmount" value="400000" placeholder="400000">
+                <div class="eximpe-currency-dropdown" onclick="eximpeToggleDropdown()">
+                    <span class="eximpe-currency-flag" id="eximpeFromFlag">🇺🇸</span>
+                    <span class="eximpe-currency-code" id="eximpeFromCode">USD</span>
+                    <svg class="eximpe-dropdown-arrow" viewBox="0 0 20 20">
+                        <path d="M5.23 7.21a.75.75 0 011.06-.02L10 10.88l3.71-3.69a.75.75 0 111.06 1.06l-4.24 4.22a.75.75 0 01-1.06 0L5.23 8.29a.75.75 0 01-.02-1.06z"/>
+                    </svg>
+                    <div class="eximpe-dropdown-menu" id="eximpeFromDropdown">
+                        <div class="eximpe-dropdown-item" onclick="eximpeSelectCurrency('USD', '🇺🇸')">
+                            <span class="eximpe-currency-flag">🇺🇸</span>
+                            <span>USD</span>
+                        </div>
+                        <div class="eximpe-dropdown-item" onclick="eximpeSelectCurrency('EUR', '🇪🇺')">
+                            <span class="eximpe-currency-flag">🇪🇺</span>
+                            <span>EUR</span>
+                        </div>
+                        <div class="eximpe-dropdown-item" onclick="eximpeSelectCurrency('GBP', '🇬🇧')">
+                            <span class="eximpe-currency-flag">🇬🇧</span>
+                            <span>GBP</span>
+                        </div>
+                        <div class="eximpe-dropdown-item" onclick="eximpeSelectCurrency('CAD', '🇨🇦')">
+                            <span class="eximpe-currency-flag">🇨🇦</span>
+                            <span>CAD</span>
+                        </div>
+                        <div class="eximpe-dropdown-item" onclick="eximpeSelectCurrency('AUD', '🇦🇺')">
+                            <span class="eximpe-currency-flag">🇦🇺</span>
+                            <span>AUD</span>
+                        </div>
+                        <div class="eximpe-dropdown-item" onclick="eximpeSelectCurrency('SGD', '🇸🇬')">
+                            <span class="eximpe-currency-flag">🇸🇬</span>
+                            <span>SGD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment method section -->
+        <div class="eximpe-payment-section">
+            <div class="eximpe-section-label">Your payment method</div>
+            <div class="eximpe-payment-selector">
+                <div class="eximpe-payment-info">
+                    <svg class="eximpe-payment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                    <span class="eximpe-payment-text">Global Bank Account</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Amount slider -->
+        <div class="eximpe-slider-section">
+            <div class="eximpe-slider-container">
+                <div class="eximpe-slider-track" id="eximpeSliderTrack"></div>
+                <div class="eximpe-slider-thumb" id="eximpeSliderThumb"></div>
+            </div>
+            <div class="eximpe-slider-labels">
+                <span>500</span>
+                <span>10K</span>
+                <span>100K</span>
+                <span>1M</span>
+            </div>
+        </div>
+
+        <!-- Exchange rate -->
+        <div class="eximpe-exchange-rate">
+            <div class="eximpe-live-indicator"></div>
+            <span class="eximpe-rate-text" id="eximpeExchangeRate">1 USD = 89.629 INR</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M15.3333 4L8.99999 10.3333L5.66666 7L0.666656 12" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11.3333 4H15.3333V8" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <!-- Comparison section -->
+        <div class="eximpe-comparison-section">
+            <div class="eximpe-receive-label">You'll receive</div>
+            <div class="eximpe-comparison-grid">
+                <div class="eximpe-comparison-card eximpe-best">
+                    <div class="eximpe-card-provider">EximPe</div>
+                    <div class="eximpe-card-amount" id="eximpeAmount">₹ 3.57 Cr</div>
+                    <div class="eximpe-card-savings eximpe-positive">Best rate</div>
+                </div>
+                <div class="eximpe-comparison-card eximpe-expensive">
+                    <div class="eximpe-card-provider">Banks</div>
+                    <div class="eximpe-card-amount" id="eximpeBank">₹ 3.55 Cr</div>
+                    <div class="eximpe-card-savings eximpe-negative" id="eximpeBank_savings">You lose: 0.7%</div>
+                </div>
+                <div class="eximpe-comparison-card eximpe-expensive">
+                    <div class="eximpe-card-provider">PayPal</div>
+                    <div class="eximpe-card-amount" id="eximpePaypal">₹ 3.26 Cr</div>
+                    <div class="eximpe-card-savings eximpe-negative" id="eximpePaypal_savings">You lose: 8.9%</div>
+                </div>
+                <div class="eximpe-comparison-card eximpe-expensive">
+                    <div class="eximpe-card-provider">Skydo</div>
+                    <div class="eximpe-card-amount" id="eximpeSkrydo">₹ 1.46 Cr</div>
+                    <div class="eximpe-card-savings eximpe-negative" id="eximpeSkrydo_savings">You lose: 59%</div>
+                </div>
+            </div>
+            
+            <div class="eximpe-savings-highlight">
+                <div class="eximpe-savings-text">💰 Your Annual Savings:</div>
+                <div class="eximpe-savings-amount" id="eximpeAnnualSavings">₹ 28.47 Lakh</div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .eximpe-calculator-widget {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .eximpe-widget-container {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .eximpe-widget-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .eximpe-widget-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(59, 130, 246, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .eximpe-icon {
+            font-size: 1.5rem;
+        }
+
+        .eximpe-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin: 0 0 4px 0;
+        }
+
+        .eximpe-subtitle {
+            font-size: 0.875rem;
+            color: #718096;
+            margin: 0;
+        }
+
+        .eximpe-input-section,
+        .eximpe-payment-section {
+            margin-bottom: 20px;
+        }
+
+        .eximpe-section-label {
+            color: #718096;
+            font-size: 0.875rem;
+            margin-bottom: 8px;
+        }
+
+        .eximpe-amount-container {
+            display: flex;
+            align-items: center;
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            gap: 12px;
+        }
+
+        .eximpe-amount-input {
+            border: none;
+            background: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a202c;
+            flex: 1;
+            outline: none;
+            width: 100%;
+        }
+
+        .eximpe-currency-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            position: relative;
+            padding: 4px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .eximpe-currency-dropdown:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .eximpe-currency-flag {
+            font-size: 1.2rem;
+        }
+
+        .eximpe-currency-code {
+            font-weight: 700;
+            color: #1a202c;
+            font-size: 0.9rem;
+        }
+
+        .eximpe-dropdown-arrow {
+            width: 12px;
+            height: 12px;
+            fill: #718096;
+        }
+
+        .eximpe-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            min-width: 150px;
+            display: none;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .eximpe-dropdown-menu.eximpe-show {
+            display: block;
+        }
+
+        .eximpe-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.875rem;
+        }
+
+        .eximpe-dropdown-item:hover {
+            background: #f7fafc;
+        }
+
+        .eximpe-dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .eximpe-payment-selector {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .eximpe-payment-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .eximpe-payment-icon {
+            width: 20px;
+            height: 20px;
+            color: #718096;
+        }
+
+        .eximpe-payment-text {
+            font-weight: 600;
+            color: #1a202c;
+            font-size: 0.9rem;
+        }
+
+        .eximpe-slider-section {
+            margin: 20px 0;
+        }
+
+        .eximpe-slider-container {
+            position: relative;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin: 20px 0;
+            cursor: pointer;
+        }
+
+        .eximpe-slider-track {
+            height: 100%;
+            background: #4c51bf;
+            border-radius: 3px;
+            width: 40%;
+            transition: width 0.1s;
+        }
+
+        .eximpe-slider-thumb {
+            position: absolute;
+            top: -8px;
+            right: 60%;
+            width: 20px;
+            height: 20px;
+            background: #4c51bf;
+            border-radius: 50%;
+            cursor: grab;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            transition: right 0.1s;
+        }
+
+        .eximpe-slider-thumb:active {
+            cursor: grabbing;
+        }
+
+        .eximpe-slider-labels {
+            display: flex;
+            justify-content: space-between;
+            color: #718096;
+            font-size: 0.75rem;
+            margin-top: 8px;
+        }
+
+        .eximpe-exchange-rate {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+            padding: 12px;
+            background: #f0fff4;
+            border-radius: 12px;
+        }
+
+        .eximpe-live-indicator {
+            width: 6px;
+            height: 6px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: eximpe-pulse 2s infinite;
+        }
+
+        @keyframes eximpe-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .eximpe-rate-text {
+            font-weight: 600;
+            color: #1a202c;
+            font-size: 0.875rem;
+        }
+
+        .eximpe-comparison-section {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+
+        .eximpe-receive-label {
+            text-align: center;
+            color: #718096;
+            font-size: 0.875rem;
+            margin-bottom: 16px;
+        }
+
+        .eximpe-comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .eximpe-comparison-card {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .eximpe-comparison-card.eximpe-best {
+            background: #f0fff4;
+            border-color: #10b981;
+        }
+
+        .eximpe-comparison-card.eximpe-expensive {
+            background: #fef5e7;
+            border-color: #ed8936;
+        }
+
+        .eximpe-card-provider {
+            font-size: 0.75rem;
+            color: #718096;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .eximpe-card-amount {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 2px;
+        }
+
+        .eximpe-card-savings {
+            font-size: 0.75rem;
+        }
+
+        .eximpe-positive {
+            color: #10b981;
+        }
+
+        .eximpe-negative {
+            color: #e53e3e;
+        }
+
+        .eximpe-savings-highlight {
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            border-left: 4px solid #10b981;
+        }
+
+        .eximpe-savings-text {
+            color: #065f46;
+            font-size: 0.875rem;
+            margin-bottom: 4px;
+        }
+
+        .eximpe-savings-amount {
+            color: #10b981;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .eximpe-widget-container {
+                padding: 20px 16px;
+                border-radius: 16px;
+            }
+            
+            .eximpe-comparison-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            
+            .eximpe-amount-input {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+
+    <script>
+        (function() {
+            // Scoped variables to avoid conflicts
+            const eximpeExchangeRates = {
+                'USD': { 'INR': 89.629, 'EUR': 0.85, 'GBP': 0.73 },
+                'EUR': { 'INR': 98.24, 'USD': 1.18, 'GBP': 0.86 },
+                'GBP': { 'INR': 114.38, 'USD': 1.37, 'EUR': 1.16 },
+                'CAD': { 'INR': 61.75, 'USD': 0.74, 'EUR': 0.63 },
+                'AUD': { 'INR': 54.30, 'USD': 0.65, 'EUR': 0.55 },
+                'SGD': { 'INR': 66.50, 'USD': 0.74, 'EUR': 0.62 }
+            };
+
+            const eximpeFeeStructure = {
+                eximpe: { collectionCharge: 0.59, platformFeePercent: 0.75, gstPercent: 18.0 },
+                banks: { fxMarkupPercent: 1.5, transactionCharges: 1500, gstOnFx: true },
+                payoneer: { collectionFeePercent: 1, fxMarkupPercent: 3 },
+                paypal: { collectionFeePercent: 4.4, collectionFeeFixed: 0.30, fxMarkupPercent: 4 },
+                skydo: { platformFeeINR: 19 }
+            };
+
+            let eximpeCurrentFromCurrency = 'USD';
+            let eximpeIsDragging = false;
+
+            // Format currency function
+            function eximpeFormatCurrency(amount, currency) {
+                if (currency === 'INR') {
+                    if (amount >= 10000000) {
+                        return `₹ ${(amount / 10000000).toFixed(2)} Cr`;
+                    } else if (amount >= 100000) {
+                        return `₹ ${(amount / 100000).toFixed(2)} L`;
+                    } else {
+                        return `₹ ${amount.toLocaleString('en-IN')}`;
+                    }
+                }
+                const symbols = { 'USD': '$', 'EUR': '€', 'GBP': '£', 'CAD': 'C$', 'AUD': 'A$', 'SGD': 'S$' };
+                return `${symbols[currency]} ${amount.toLocaleString()}`;
+            }
+
+            // Fee calculation functions
+            function eximpeCalculateEximPeFees(amountUSD) {
+                const fees = eximpeFeeStructure.eximpe;
+                const rate = eximpeExchangeRates.USD.INR;
+                const collectionChargeUSD = fees.collectionCharge;
+                const transferredAmount = amountUSD - collectionChargeUSD;
+                const convertedAmount = transferredAmount * rate;
+                const platformFeeINR = convertedAmount * (fees.platformFeePercent / 100);
+                const gstOnPlatformFee = platformFeeINR * (fees.gstPercent / 100);
+                const totalPlatformFee = platformFeeINR + gstOnPlatformFee;
+                const settledAmount = convertedAmount - totalPlatformFee;
+                return { settledAmount };
+            }
+
+            function eximpeCalculateBankFees(amountUSD) {
+                const fees = eximpeFeeStructure.banks;
+                const baseRate = eximpeExchangeRates.USD.INR;
+                const markupRate = baseRate * (1 - fees.fxMarkupPercent / 100);
+                const convertedAmount = amountUSD * markupRate;
+                const transactionCharges = fees.transactionCharges;
+                const gstOnTransaction = transactionCharges * 0.18;
+                const settledAmount = convertedAmount - transactionCharges - gstOnTransaction;
+                return { settledAmount };
+            }
+
+            function eximpeCalculatePaypalFees(amountUSD) {
+                const fees = eximpeFeeStructure.paypal;
+                const baseRate = eximpeExchangeRates.USD.INR;
+                const collectionFeePercent = amountUSD * (fees.collectionFeePercent / 100);
+                const totalCollectionFee = collectionFeePercent + fees.collectionFeeFixed;
+                const netAmount = amountUSD - totalCollectionFee;
+                const markupRate = baseRate * (1 - fees.fxMarkupPercent / 100);
+                const settledAmount = netAmount * markupRate;
+                return { settledAmount };
+            }
+
+            function eximpeCalculateSkydoFees(amountUSD) {
+                const fees = eximpeFeeStructure.skydo;
+                const rate = eximpeExchangeRates.USD.INR;
+                const convertedAmount = amountUSD * rate;
+                const platformFee = fees.platformFeeINR;
+                const gst = platformFee * 0.18;
+                const settledAmount = convertedAmount - platformFee - gst;
+                return { settledAmount };
+            }
+
+            // Main calculation function
+            function eximpeCalculateFees() {
+                const amount = parseFloat(document.getElementById('eximpeClientAmount').value) || 400000;
+                
+                let amountUSD = amount;
+                if (eximpeCurrentFromCurrency !== 'USD') {
+                    const usdRate = 1 / eximpeExchangeRates[eximpeCurrentFromCurrency]['USD'];
+                    amountUSD = amount * usdRate;
+                }
+                
+                const eximpeResults = eximpeCalculateEximPeFees(amountUSD);
+                const bankResults = eximpeCalculateBankFees(amountUSD);
+                const paypalResults = eximpeCalculatePaypalFees(amountUSD);
+                const skydoResults = eximpeCalculateSkydoFees(amountUSD);
+                
+                // Update display
+                document.getElementById('eximpeAmount').textContent = eximpeFormatCurrency(eximpeResults.settledAmount, 'INR');
+                document.getElementById('eximpeBank').textContent = eximpeFormatCurrency(bankResults.settledAmount, 'INR');
+                document.getElementById('eximpePaypal').textContent = eximpeFormatCurrency(paypalResults.settledAmount, 'INR');
+                document.getElementById('eximpeSkrydo').textContent = eximpeFormatCurrency(skydoResults.settledAmount, 'INR');
+                
+                // Calculate savings percentages
+                const bankLossPercent = ((eximpeResults.settledAmount - bankResults.settledAmount) / eximpeResults.settledAmount * 100).toFixed(1);
+                const paypalLossPercent = ((eximpeResults.settledAmount - paypalResults.settledAmount) / eximpeResults.settledAmount * 100).toFixed(1);
+                const skydoLossPercent = ((eximpeResults.settledAmount - skydoResults.settledAmount) / eximpeResults.settledAmount * 100).toFixed(1);
+                
+                document.getElementById('eximpeBank_savings').textContent = `You lose: ${bankLossPercent}%`;
+                document.getElementById('eximpePaypal_savings').textContent = `You lose: ${paypalLossPercent}%`;
+                document.getElementById('eximpeSkrydo_savings').textContent = `You lose: ${skydoLossPercent}%`;
+                
+                // Update annual savings
+                const maxSaving = Math.max(
+                    eximpeResults.settledAmount - bankResults.settledAmount,
+                    eximpeResults.settledAmount - paypalResults.settledAmount,
+                    eximpeResults.settledAmount - skydoResults.settledAmount
+                );
+                const annualSavings = maxSaving * 12;
+                document.getElementById('eximpeAnnualSavings').textContent = eximpeFormatCurrency(annualSavings, 'INR');
+                
+                // Update exchange rate
+                const rate = eximpeExchangeRates[eximpeCurrentFromCurrency]['INR'] || 1;
+                document.getElementById('eximpeExchangeRate').textContent = `1 ${eximpeCurrentFromCurrency} = ${rate.toFixed(3)} INR`;
+            }
+
+            // Global functions for HTML onclick handlers
+            window.eximpeToggleDropdown = function() {
+                const dropdown = document.getElementById('eximpeFromDropdown');
+                dropdown.classList.toggle('eximpe-show');
+                
+                // Close dropdown when clicking outside
+                setTimeout(() => {
+                    document.addEventListener('click', function eximpeCloseDropdown(e) {
+                        if (!e.target.closest('.eximpe-currency-dropdown')) {
+                            dropdown.classList.remove('eximpe-show');
+                            document.removeEventListener('click', eximpeCloseDropdown);
+                        }
+                    });
+                }, 100);
+            };
+
+            window.eximpeSelectCurrency = function(currency, flag) {
+                eximpeCurrentFromCurrency = currency;
+                document.getElementById('eximpeFromCode').textContent = currency;
+                document.getElementById('eximpeFromFlag').textContent = flag;
+                document.getElementById('eximpeFromDropdown').classList.remove('eximpe-show');
+                eximpeCalculateFees();
+            };
+
+            // Slider functionality
+            const eximpeSlider = document.getElementById('eximpeSliderThumb');
+            const eximpeTrack = document.getElementById('eximpeSliderTrack');
+            const eximpeContainer = document.querySelector('.eximpe-slider-container');
+
+            if (eximpeSlider && eximpeTrack && eximpeContainer) {
+                eximpeSlider.addEventListener('mousedown', function(e) {
+                    eximpeIsDragging = true;
+                    e.preventDefault();
+                });
+
+                document.addEventListener('mousemove', function(e) {
+                    if (!eximpeIsDragging) return;
+                    
+                    const rect = eximpeContainer.getBoundingClientRect();
+                    let percent = ((e.clientX - rect.left) / rect.width) * 100;
+                    percent = Math.max(0, Math.min(100, percent));
+                    
+                    eximpeSlider.style.right = `${100 - percent}%`;
+                    eximpeTrack.style.width = `${percent}%`;
+                    
+                    const minAmount = 500;
+                    const maxAmount = 1000000;
+                    const amount = minAmount + (maxAmount - minAmount) * (percent / 100);
+                    document.getElementById('eximpeClientAmount').value = Math.round(amount);
+                    eximpeCalculateFees();
+                });
+
+                document.addEventListener('mouseup', function() {
+                    eximpeIsDragging = false;
+                });
+
+                // Click on slider container
+                eximpeContainer.addEventListener('click', function(e) {
+                    if (eximpeIsDragging) return;
+                    
+                    const rect = eximpeContainer.getBoundingClientRect();
+                    let percent = ((e.clientX - rect.left) / rect.width) * 100;
+                    percent = Math.max(0, Math.min(100, percent));
+                    
+                    eximpeSlider.style.right = `${100 - percent}%`;
+                    eximpeTrack.style.width = `${percent}%`;
+                    
+                    const minAmount = 500;
+                    const maxAmount = 1000000;
+                    const amount = minAmount + (maxAmount - minAmount) * (percent / 100);
+                    document.getElementById('eximpeClientAmount').value = Math.round(amount);
+                    eximpeCalculateFees();
+                });
+            }
+
+            // Input event listener
+            const amountInput = document.getElementById('eximpeClientAmount');
+            if (amountInput) {
+                amountInput.addEventListener('input', eximpeCalculateFees);
+            }
+
+            // Initial calculation
+            eximpeCalculateFees();
+        })();
+    </script>
+</div>
